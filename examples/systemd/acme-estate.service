@@ -1,0 +1,25 @@
+# Example unit — placeholders only. Install beside a timer on a host that can
+# reach the acme-proxy *admin* listener (often loopback on the CA host, or via
+# an SSH tunnel / management network).
+#
+#   sudo install -m 0644 acme-estate.service acme-estate.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now acme-estate.timer
+
+[Unit]
+Description=acme-proxy estate check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=acme-estate
+Group=acme-estate
+# EnvironmentFile holds secrets; mode 0640, owned by root:acme-estate
+EnvironmentFile=/etc/acme-estate/env
+ExecStart=/usr/local/bin/acme-estate check --expiring-in 14 --fail-on moderate
+# Nice for journald grepping
+SyslogIdentifier=acme-estate
+
+[Install]
+WantedBy=multi-user.target

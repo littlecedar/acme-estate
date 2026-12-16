@@ -1,0 +1,26 @@
+# Binaries
+/acme-estate
+/bin/
+*.exe
+*.test
+*.out
+
+# Local secrets / operator config (never commit)
+.env
+.env.*
+!.env.example
+config.yaml
+config.yml
+config.toml
+*.pem
+*.key
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Coverage
+coverage.out
+coverage.html

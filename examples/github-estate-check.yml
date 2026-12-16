@@ -1,0 +1,35 @@
+# Example scheduled check. Copy into a private ops repository.
+#
+# Repository secrets: ACME_ESTATE_BASE_URL, ACME_ESTATE_USERNAME, ACME_ESTATE_PASSWORD
+#
+# GitHub-hosted runners cannot reach a loopback or private admin listener.
+# Use a self-hosted runner on a host that can reach it.
+
+name: acme-proxy estate check
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22.x"
+
+      - name: Install acme-estate
+        run: go install github.com/littlecedar/acme-estate/cmd/acme-estate@latest
+
+      - name: Run estate check
+        env:
+          ACME_ESTATE_BASE_URL: ${{ secrets.ACME_ESTATE_BASE_URL }}
+          ACME_ESTATE_USERNAME: ${{ secrets.ACME_ESTATE_USERNAME }}
+          ACME_ESTATE_PASSWORD: ${{ secrets.ACME_ESTATE_PASSWORD }}
+        run: |
+          "$(go env GOPATH)/bin/acme-estate" check --expiring-in 14 --fail-on moderate --json
