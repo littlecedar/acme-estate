@@ -1,3 +1,7 @@
+<p align="center">
+<img src="assets/little-cedar-group.png" alt="Little Cedar Group" width="220" />
+</p>
+
 # acme-estate
 
 [![CI](https://github.com/littlecedar/acme-estate/actions/workflows/ci.yml/badge.svg)](https://github.com/littlecedar/acme-estate/actions/workflows/ci.yml)
